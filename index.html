@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<title>จองล็อกเลี้ยงปีใหม่ 2570 | สภานักเรียน</title>
+<meta name="description" content="จองล็อกเลี้ยงสังสรรค์ปีใหม่ 2570 โรงเรียนเลยอนุกูลวิทยา">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0B0B'/%3E%3Cpath d='M8 17l6 6 11-13' fill='none' stroke='%23FF7A1A' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <img src="assets/logo-sapa.png" alt="SAPA สภานักเรียน" width="134" height="56">
+    <nav class="tabs" aria-label="เมนูหลัก">
+      <button type="button" data-go="map">แผนที่ล็อก</button>
+      <button type="button" data-go="report">รายงานการจอง</button>
+    </nav>
+    <button type="button" class="admin-link" data-go="admin">สำหรับแอดมิน</button>
+  </div>
+</header>
+
+<p id="notice" class="notice" role="status" hidden></p>
+
+<main class="wrap">
+  <div class="head" id="head">
+    <div>
+      <h1>จองล็อกเลี้ยงสังสรรค์ปีใหม่ 2570</h1>
+      <p class="lead">โรงเรียนเลยอนุกูลวิทยา เลือกล็อกที่ว่างบนแผนที่ แล้วลงชื่อคุณครูและห้องเรียน</p>
+    </div>
+    <p class="count"><strong id="free">–</strong> <span>ล็อกว่าง จาก 42 ล็อก</span></p>
+  </div>
+
+  <section id="v-map" class="map-view">
+    <div class="card map-card">
+      <div class="zones" id="zones" role="group" aria-label="ขยายแผนที่ตามบริเวณ"></div>
+      <div class="map" id="map"></div>
+      <div class="legend">
+        <span><i class="k k-free"></i>ว่าง กดจองได้</span>
+        <span><i class="k k-sel"></i>ล็อกที่เลือก</span>
+        <span><i class="k k-taken"></i>จองแล้ว</span>
+        <span><i class="k k-common"></i>พื้นที่ส่วนกลาง ไม่เปิดจอง</span>
+      </div>
+    </div>
+    <aside class="card panel" id="panel" aria-live="polite"></aside>
+  </section>
+
+  <section id="v-report" class="card pad" hidden>
+    <div class="tools">
+      <input type="search" id="q" aria-label="ค้นหา" placeholder="ค้นหาห้อง ชื่อคุณครู หรือเลขล็อก">
+      <div class="filters" id="filters" role="group" aria-label="กรองรายการ"></div>
+    </div>
+    <div class="list-head" aria-hidden="true"><span>ล็อก</span><span>ห้องเรียน</span><span>คุณครูผู้จอง</span><span>บริเวณ</span><span>เวลาที่จอง</span></div>
+    <ul class="list" id="report"></ul>
+  </section>
+
+  <section id="v-admin" hidden></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+
+<script src="config.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
