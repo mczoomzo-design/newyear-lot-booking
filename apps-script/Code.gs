@@ -1,7 +1,7 @@
 /**
  * ระบบจองล็อกเลี้ยงปีใหม่ 2570 สภานักเรียน
  * วางโค้ดนี้ใน Google Sheets > ส่วนขยาย > Apps Script
- * ตั้งรหัสแอดมินที่ การตั้งค่าโปรเจ็กต์ > พร็อพเพอร์ตี้ของสคริปต์ ชื่อ ADMIN_PASSWORD (อย่างน้อย 8 ตัว)
+ * ตั้งรหัสแอดมินในชีต "ตั้งค่า" ช่อง B2 (อย่างน้อย 8 ตัว)
  * จากนั้นเรียกใช้ฟังก์ชัน setup หนึ่งครั้ง
  */
 const SHEET_NAME = 'การจอง';
@@ -113,13 +113,23 @@ function cancel_(d) {
 
 /** คืนค่า null เมื่อรหัสถูก หรือคืนข้อความผิดพลาด */
 function checkAdmin_(pass) {
-  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
-  if (!real || real.length < 8) return { ok: false, code: 'NO_PASS', message: 'ยังไม่ได้ตั้งรหัสแอดมินอย่างน้อย 8 ตัวใน Apps Script' };
+  const real = adminPass_();
+  if (!real || real.length < 8) return { ok: false, code: 'NO_PASS', message: 'ยังไม่ได้ตั้งรหัสแอดมินอย่างน้อย 8 ตัว ในชีต ตั้งค่า ช่อง B2' };
   const cache = CacheService.getScriptCache(), fails = Number(cache.get('fails') || 0);
   if (fails >= 20) return { ok: false, code: 'WAIT', message: 'ใส่รหัสผิดหลายครั้ง กรุณารอ 5 นาที' };
   if (String(pass || '') === real) return null;
   cache.put('fails', String(fails + 1), 300);
   return { ok: false, code: 'PASS', message: 'รหัสผ่านไม่ถูกต้อง' };
+}
+
+/** รหัสแอดมิน: อ่านจากชีต "ตั้งค่า" ช่อง B2 ก่อน ถ้าว่างใช้พร็อพเพอร์ตี้ ADMIN_PASSWORD */
+function adminPass_() {
+  try {
+    const s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName('ตั้งค่า');
+    const v = s ? String(s.getRange('B2').getDisplayValue()).trim() : '';
+    if (v) return v;
+  } catch (err) { console.error(err); }
+  return PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD') || '';
 }
 
 /** ให้ทำงานทีละคำขอ ห้องที่มาถึงก่อนได้ล็อกไป */
